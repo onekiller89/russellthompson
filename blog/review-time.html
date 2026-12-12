@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did the AI actually save you time? | Russell Thompson</title>
+  <meta name="description" content="A practical way to measure the work that goes into an AI-assisted task, including review and rework. Try the interactive example.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Did the AI actually save you time?">
+  <meta property="og:description" content="An interactive example of how to count review, corrections and the time saved across a team.">
+  <meta property="og:image" content="https://russellthompson.pages.dev/assets/russell.webp">
+  <link rel="canonical" href="https://russellthompson.pages.dev/blog/review-time">
+  <meta name="theme-color" content="#06080c"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../portfolio.css">
+  <script src="../calculator.js" defer></script>
+</head>
+<body>
+<header class="wrap post-nav"><a class="brand" href="../" aria-label="Russell Thompson, home"><svg viewBox="0 0 78 42" class="monogram" aria-hidden="true"><path fill="currentColor" d="M9 3h24q12 0 9 12-2 8-11 10l7 13H26l-8-17 1-4h9q4 0 4-4 0-2-3-2H17l-7 27H0Zm34 0h32l-2 9H62l-7 26H45l7-26h-7q1-6-2-9Z"/><circle fill="#60e5ff" cx="69" cy="33" r="5.4"/></svg></a><a href="../#writing">All writing</a></header>
+<article class="copy">
+  <div class="blog-meta">December 2026 &middot; Russell Thompson</div>
+  <h1>Did the AI actually save you time?</h1>
+  <p>Say it takes me 20 minutes to write up a meeting. I give the transcript to an AI and have a draft in two minutes. Have I just saved 18 minutes?</p>
+  <p>That depends on what I send you.</p>
+  <p>If you spend ten minutes checking who agreed to each action and another five correcting the dates, we’ve saved three minutes between us. I’ve also made most of the work your problem.</p>
+  <h2>Time the whole job</h2>
+  <p>I’d start the clock when the meeting ends and stop counting effort when everyone has a record they can rely on. Count the minutes each person actually spends on the task. Track elapsed time separately if people are waiting for the result.</p>
+  <section class="calculator" aria-labelledby="calc-title" hidden>
+    <p class="category">Worked example</p>
+    <h3 id="calc-title">Try your own numbers</h3>
+    <p>Adjust the minutes per task. The starting figures are illustrative. Everything stays in your browser.</p>
+    <form>
+      <label for="before">Original task<output id="before-value" for="before">20</output></label><input type="range" id="before" min="1" max="60" value="20">
+      <label for="draft">Preparing the AI draft<output id="draft-value" for="draft">2</output></label><input type="range" id="draft" min="0" max="60" value="2">
+      <label for="review">Checking & correcting<output id="review-value" for="review">15</output></label><input type="range" id="review" min="0" max="60" value="15">
+      <label for="count">Tasks per week<output id="count-value" for="count">10</output></label><input type="range" id="count" min="1" max="100" value="10">
+      <div class="result"><p id="total" aria-live="polite"></p><button class="reset" type="reset">Reset example</button></div>
+    </form>
+  </section>
+  <h2>Find the expensive mistake</h2>
+  <p>An incorrect comma costs very little. An action assigned to the wrong person can sit untouched for a week. I’d want to know which errors reviewers keep finding before deciding whether to roll this out further.</p>
+  <p>For meeting notes, I’d ask the AI to put the supporting words from the transcript next to each proposed action. If nobody volunteered, leave the owner blank. It’s much easier to check a short extract than to go looking for a decision that may never have been made.</p>
+  <div class="highlight-box"><p>“I’ll check whether we can do that by Friday” is a commitment to check. It isn’t a commitment to deliver by Friday.</p></div>
+  <h2>Ask the next person</h2>
+  <p>Run the old process and the new one on comparable tasks. Ask the person receiving the work how long it took them to use it. Include the awkward cases. If the results still look good, factor in setup, support and the cost of getting it wrong.</p>
+  <p>That’s the conversation I’d like to have before anyone multiplies 18 minutes by the number of meetings in an organisation.</p>
+</article><footer class="wrap base"><a href="../#writing">More writing</a><small>© 2026 Russell Thompson</small><small>Canberra, Australia</small></footer></body></html>

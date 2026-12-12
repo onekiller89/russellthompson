@@ -1,1165 +1,218 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Russell Thompson, AI and automation leader working across AI enablement, DevSecOps, and platform engineering.">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://russellthompson.pages.dev/">
-    <meta property="og:title" content="Russell Thompson - AI & Automation Leader">
-    <meta property="og:description" content="AI and automation leader focused on practical AI enablement and platform engineering.">
-    <meta property="og:image" content="https://russellthompson.pages.dev/avatar.jpg">
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary">
-    <meta property="twitter:url" content="https://russellthompson.pages.dev/">
-    <meta property="twitter:title" content="Russell Thompson - AI & Automation Leader">
-    <meta property="twitter:description" content="AI and automation leader focused on practical AI enablement and platform engineering.">
-    <meta property="twitter:image" content="https://russellthompson.pages.dev/avatar.jpg">
-    <meta property="twitter:creator" content="@platformpilot89">
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://russellthompson.pages.dev/">
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <title>Russell Thompson - AI & Automation Leader</title>
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Russell Thompson",
-        "jobTitle": "AI and Automation Leader",
-        "url": "https://russellthompson.pages.dev",
-        "image": "https://russellthompson.pages.dev/avatar.jpg",
-        "sameAs": [
-            "https://www.linkedin.com/in/russell-thompson89",
-            "https://x.com/platformpilot89",
-            "https://platformpilot.blogspot.com"
-        ],
-        "knowsAbout": [
-            "Artificial Intelligence",
-            "Automation",
-            "DevSecOps",
-            "Platform Engineering",
-            "Site Reliability Engineering",
-            "IT Service Management",
-            "Agile Methodologies"
-        ],
-        "description": "AI and automation leader focused on practical AI enablement, DevSecOps, and platform engineering."
-    }
-    </script>
-    <!-- Self-hosted Fonts -->
-    <style>
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 300;
-            font-display: swap;
-            src: url(fonts/inter-300.ttf) format('truetype');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-            src: url(fonts/inter-400.ttf) format('truetype');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 600;
-            font-display: swap;
-            src: url(fonts/inter-600.ttf) format('truetype');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 700;
-            font-display: swap;
-            src: url(fonts/inter-700.ttf) format('truetype');
-        }
-        @font-face {
-            font-family: 'Orbitron';
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-            src: url(fonts/orbitron-400.ttf) format('truetype');
-        }
-        @font-face {
-            font-family: 'Orbitron';
-            font-style: normal;
-            font-weight: 700;
-            font-display: swap;
-            src: url(fonts/orbitron-700.ttf) format('truetype');
-        }
-    </style>
-    <style>
-        /* Tailwind-inspired utility classes - production ready */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        .container { width: 100%; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
-        @media (min-width: 640px) { .container { max-width: 640px; } }
-        @media (min-width: 768px) { .container { max-width: 768px; } }
-        @media (min-width: 1024px) { .container { max-width: 1024px; } }
-        @media (min-width: 1280px) { .container { max-width: 1280px; } }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .mt-1 { margin-top: 0.25rem; }
-        .mt-4 { margin-top: 1rem; }
-        .mt-8 { margin-top: 2rem; }
-        .mt-12 { margin-top: 3rem; }
-        .mb-1 { margin-bottom: 0.25rem; }
-        .mb-2 { margin-bottom: 0.5rem; }
-        .mb-3 { margin-bottom: 0.75rem; }
-        .mb-4 { margin-bottom: 1rem; }
-        .mb-8 { margin-bottom: 2rem; }
-        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
-        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-        .px-4 { padding-left: 1rem; padding-right: 1rem; }
-        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-        .p-6 { padding: 1.5rem; }
-        .pt-2 { padding-top: 0.5rem; }
-        .pb-3 { padding-bottom: 0.75rem; }
-        .space-y-1 > * + * { margin-top: 0.25rem; }
-        .space-y-4 > * + * { margin-top: 1rem; }
-        .space-y-6 > * + * { margin-top: 1.5rem; }
-        .space-x-2 > * + * { margin-left: 0.5rem; }
-        .space-x-4 > * + * { margin-left: 1rem; }
-        .flex { display: flex; }
-        .flex-col { flex-direction: column; }
-        .items-center { align-items: center; }
-        .items-baseline { align-items: baseline; }
-        .justify-center { justify-content: center; }
-        .justify-between { justify-content: space-between; }
-        .grid { display: grid; }
-        .gap-8 { gap: 2rem; }
-        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-        .block { display: block; }
-        .inline-block { display: inline-block; }
-        .hidden { display: none; }
-        .h-6 { height: 1.5rem; }
-        .h-16 { height: 4rem; }
-        .w-6 { width: 1.5rem; }
-        .w-full { width: 100%; }
-        .max-w-2xl { max-width: 42rem; }
-        .max-w-3xl { max-width: 48rem; }
-        .max-w-4xl { max-width: 56rem; }
-        .rounded-lg { border-radius: 0.5rem; }
-        .rounded-full { border-radius: 9999px; }
-        .text-xs { font-size: 0.75rem; line-height: 1rem; }
-        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-        .text-white { color: #ffffff; }
-        .text-gray-300 { color: #d1d5db; }
-        .text-gray-400 { color: #9ca3af; }
-        .text-cyan-400 { color: #22d3ee; }
-        .text-cyan-100 { color: #cffafe; }
-        .text-blue-400 { color: #60a5fa; }
-        .text-center { text-align: center; }
-        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-        .bg-cyan-700 { background-color: #0e7490; }
-        .bg-opacity-70 { --tw-bg-opacity: 0.7; }
-        @media (min-width: 640px) {
-            .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-            .sm\:flex-row { flex-direction: row; }
-            .sm\:space-y-0 > * + * { margin-top: 0 !important; }
-            .sm\:space-x-4 > * + * { margin-left: 1rem; }
-            .sm\:w-auto { width: auto; }
-        }
-        @media (min-width: 768px) {
-            .md\:block { display: block; }
-            .md\:hidden { display: none; }
-            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-            .md\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
-        }
-        @media (min-width: 1024px) {
-            .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
-            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-    </style>
-    <style>
-        /* Custom Styles for Futuristic Theme */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0c10; /* Very dark blue-black */
-            color: #e0e0e0; /* Light grey for text */
-            overflow-x: hidden;
-        }
-
-        .font-orbitron {
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        /* Preloader */
-        #preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #0a0c10;
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
-        }
-        #preloader.loaded {
-            opacity: 0;
-            visibility: hidden;
-        }
-        .loader-cube {
-            width: 50px;
-            height: 50px;
-            position: relative;
-            transform-style: preserve-3d;
-            animation: spin 4s infinite linear;
-        }
-        .loader-cube-face {
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            border: 2px solid #00ffff; /* Cyan */
-            background: rgba(0, 255, 255, 0.1);
-            box-shadow: 0 0 10px #00ffff, inset 0 0 10px #00ffff;
-        }
-        .front  { transform: translateZ(25px); }
-        .back   { transform: rotateY(180deg) translateZ(25px); }
-        .right  { transform: rotateY(90deg) translateZ(25px); }
-        .left   { transform: rotateY(-90deg) translateZ(25px); }
-        .top    { transform: rotateX(90deg) translateZ(25px); }
-        .bottom { transform: rotateX(-90deg) translateZ(25px); }
-
-        @keyframes spin {
-            0% { transform: rotateX(0deg) rotateY(0deg); }
-            100% { transform: rotateX(360deg) rotateY(360deg); }
-        }
-
-
-        /* Avatar */
-        .hero-avatar {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 3px solid #00ffff;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 0 0 40px rgba(0, 255, 255, 0.15);
-            object-fit: cover;
-            margin-bottom: 1.5rem;
-            animation: avatarGlow 3s ease-in-out infinite alternate;
-        }
-        @keyframes avatarGlow {
-            0% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 0 0 40px rgba(0, 255, 255, 0.15); }
-            100% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), 0 0 60px rgba(0, 255, 255, 0.25); }
-        }
-        @media (min-width: 768px) {
-            .hero-avatar {
-                width: 170px;
-                height: 170px;
-            }
-        }
-
-        /* Hero Section */
-        #hero {
-            height: 100vh;
-            min-height: 700px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden; /* Keep particles contained */
-        }
-
-        #particle-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            pointer-events: none; /* Allow mouse events to pass through to canvas */
-            padding: 20px;
-        }
-
-        .hero-title {
-            font-size: 3rem; /* 48px */
-            line-height: 1.2;
-            color: #ffffff;
-            text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
-        }
-        @media (min-width: 768px) {
-            .hero-title {
-                font-size: 4.5rem; /* 72px */
-            }
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem; /* 20px */
-            color: #00ffff; /* Cyan */
-            margin-top: 1rem;
-            min-height: 2.5em; /* For typing effect space */
-        }
-         @media (min-width: 768px) {
-            .hero-subtitle {
-                font-size: 1.75rem; /* 28px */
-            }
-        }
-
-
-        /* Section Styling */
-        .section {
-            padding: 6rem 1rem; /* Increased padding */
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        @media (min-width: 768px) {
-            .section {
-                padding: 8rem 2rem;
-            }
-        }
-
-        .section-title {
-            font-size: 2.5rem; /* 40px */
-            color: #ffffff;
-            text-shadow: 0 0 10px #007bff; /* Blue glow */
-            margin-bottom: 3rem;
-            text-align: center;
-        }
-         @media (min-width: 768px) {
-            .section-title {
-                font-size: 3rem; /* 48px */
-            }
-        }
-
-        /* Custom Card Styling */
-        .custom-card {
-            background-color: rgba(17, 24, 39, 0.8); /* Tailwind gray-900 with opacity */
-            border: 1px solid #007bff; /* Blue border */
-            box-shadow: 0 0 15px rgba(0, 123, 255, 0.3), 0 0 25px rgba(0,123,255,0.2) inset; /* Initial shadow */
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; /* Added border-color transition */
-            backdrop-filter: blur(5px); /* Frosted glass effect */
-        }
-        .custom-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 0 25px rgba(0, 123, 255, 0.5), 0 0 35px rgba(0,123,255,0.3) inset, 0 0 15px #00ffff; /* Intensified shadow with cyan outer glow */
-            border-color: #00ffff; /* Change border to cyan */
-        }
-
-        /* Button Styling */
-        .btn-futuristic {
-            background: linear-gradient(45deg, #007bff, #00ffff);
-            color: #ffffff;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px #00ffff, 0 0 5px #007bff inset;
-            border: 1px solid #00ffff;
-            display: inline-block; /* Ensure proper rendering for anchor tags */
-            pointer-events: auto; /* Ensure buttons are clickable */
-            text-align: center; /* Center text within button */
-        }
-        .btn-futuristic:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px #00ffff, 0 0 15px #007bff inset, 0 0 10px #007bff;
-            filter: brightness(1.1);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background-color: rgba(10, 12, 16, 0.7); /* Dark, slightly transparent */
-            backdrop-filter: blur(10px);
-            transition: background-color 0.3s ease;
-            padding: 1rem 0;
-        }
-        nav.scrolled {
-             background-color: rgba(10, 12, 16, 0.9);
-        }
-        .nav-link {
-            color: #e0e0e0;
-            transition: color 0.3s ease, text-shadow 0.3s ease;
-            padding: 0.5rem 1rem;
-            font-weight: 500;
-        }
-        .nav-link:hover, .nav-link.active {
-            color: #00ffff; /* Cyan */
-            text-shadow: 0 0 8px #00ffff;
-        }
-
-        /* Timeline for Experience */
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 3px;
-            background-color: #007bff; /* Blue */
-            box-shadow: 0 0 5px #007bff;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -1.5px;
-        }
-        .timeline-item {
-            padding: 10px 40px;
-            position: relative;
-            background-color: inherit;
-            width: 50%;
-        }
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            right: -10px;
-            background-color: #0a0c10;
-            border: 3px solid #00ffff; /* Cyan */
-            box-shadow: 0 0 10px #00ffff;
-            top: 20px;
-            border-radius: 50%;
-            z-index: 1;
-        }
-        .timeline-left {
-            left: 0;
-        }
-        .timeline-right {
-            left: 50%;
-        }
-        .timeline-right::after {
-            left: -10px;
-        }
-        .timeline-content {
-            padding: 20px 30px;
-            background-color: rgba(23, 37, 84, 0.7); /* Darker blue, semi-transparent */
-            border: 1px solid #007bff;
-            box-shadow: 0 0 10px rgba(0,123,255,0.2);
-            position: relative;
-            border-radius: 8px;
-        }
-        .timeline-content h3 {
-            color: #00ffff; /* Cyan */
-        }
-        /* Responsive Timeline */
-        @media screen and (max-width: 768px) {
-            .timeline::after {
-                left: 20px;
-            }
-            .timeline-item {
-                width: 100%;
-                padding-left: 60px;
-                padding-right: 15px;
-            }
-            .timeline-item::after {
-                left: 10px;
-            }
-            .timeline-left::after, .timeline-right::after {
-                left: 10px;
-            }
-            .timeline-right {
-                left: 0%;
-            }
-        }
-
-        /* Skip Navigation */
-        .skip-nav {
-            position: absolute;
-            top: -100%;
-            left: 0;
-            background: #00ffff;
-            color: #0a0c10;
-            padding: 0.75rem 1.5rem;
-            z-index: 10000;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 0 0 8px 0;
-        }
-        .skip-nav:focus {
-            top: 0;
-        }
-
-        /* Blog Cards */
-        .blog-card {
-            background-color: rgba(17, 24, 39, 0.8);
-            border: 1px solid #007bff;
-            box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-            backdrop-filter: blur(5px);
-            text-decoration: none;
-            display: block;
-        }
-        .blog-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 25px rgba(0, 123, 255, 0.5), 0 0 15px #00ffff;
-            border-color: #00ffff;
-        }
-        .blog-date {
-            font-size: 0.75rem;
-            color: #9ca3af;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Tech Stack Grid */
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 1rem;
-        }
-        .tech-item {
-            background-color: rgba(17, 24, 39, 0.6);
-            border: 1px solid rgba(0, 123, 255, 0.3);
-            padding: 1rem;
-            border-radius: 8px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        .tech-item:hover {
-            border-color: #00ffff;
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
-            transform: translateY(-3px);
-        }
-        .tech-icon {
-            font-size: 1.75rem;
-            margin-bottom: 0.5rem;
-        }
-        .tech-label {
-            font-size: 0.8rem;
-            color: #d1d5db;
-            font-weight: 500;
-        }
-        .tech-category {
-            font-size: 0.65rem;
-            color: #00ffff;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid #007bff;
-            padding: 2rem 1rem;
-            background-color: rgba(10, 12, 16, 0.8);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080c">
+  <title>Russell Thompson | AI Enablement Lead</title>
+  <meta name="description" content="I lead AI enablement in Health, Disability and Aging Services. Former Chief Engineer for Defence’s Centralised Processing program. Based in Canberra, Australia.">
+  <link rel="canonical" href="https://russellthompson.pages.dev/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/russell.webp">
+  <link rel="preload" as="font" href="assets/DMSans_700Bold.woff" type="font/woff" crossorigin>
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://russellthompson.pages.dev/">
+  <meta property="og:title" content="Russell Thompson | AI Enablement Lead">
+  <meta property="og:description" content="From Defence engineering to AI enablement in Health, Disability and Aging Services. Projects, practical examples and writing from Canberra.">
+  <meta property="og:image" content="https://russellthompson.pages.dev/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Russell Thompson, AI Enablement Lead in Health, Disability and Aging Services">
+  <meta property="og:locale" content="en_AU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@platformpilot89">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Russell Thompson","jobTitle":"AI Enablement Lead","url":"https://russellthompson.pages.dev/","image":"https://russellthompson.pages.dev/assets/russell.webp","description":"AI Enablement Lead in Health, Disability and Aging Services. Previously Chief Engineer for Defence’s Centralised Processing program.","sameAs":["https://www.linkedin.com/in/russell-thompson89","https://github.com/onekiller89","https://x.com/platformpilot89","https://platformpilot.blogspot.com/"]}
+  </script>
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
+  <script src="art.js" defer></script>
 </head>
-<body class="antialiased">
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8.2a1.76 1.76 0 1 1 0-3.52 1.76 1.76 0 0 1 0 3.52ZM19 19h-3v-4.6c0-1.1 0-2.54-1.55-2.54S12.7 13.1 12.7 14.3V19h-3V9.5h2.86v1.3c.4-.76 1.39-1.57 2.83-1.57 3.03 0 3.61 2 3.61 4.58Z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.55v-2.2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.12-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.44 4.44 0 0 1 1.19 3.09c0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.21c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  <symbol id="social-x" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M2 2h6.2l5.25 7L19.5 2H22l-7.37 8.6L22.8 22h-6.24l-5.85-7.85L3.9 22H1.4l8.14-9.46Zm3.4 1.8 12.1 16.4h1.95L7.3 3.8Z"/></symbol>
+  <symbol id="envelope" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="loc" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="point" viewBox="0 0 24 24"><circle cx="3" cy="3" r="0.56" fill="currentColor" stroke="none"/><circle cx="9" cy="3" r="0.8" fill="currentColor" stroke="none"/><circle cx="15" cy="3" r="1.04" fill="currentColor" stroke="none"/><circle cx="21" cy="3" r="1.28" fill="currentColor" stroke="none"/><circle cx="3" cy="9" r="0.8" fill="currentColor" stroke="none"/><circle cx="9" cy="9" r="1.04" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.28" fill="currentColor" stroke="none"/><circle cx="21" cy="9" r="1.52" fill="currentColor" stroke="none"/><circle cx="3" cy="15" r="1.04" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.28" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.52" fill="currentColor" stroke="none"/><circle cx="21" cy="15" r="1.76" fill="currentColor" stroke="none"/><circle cx="3" cy="21" r="1.28" fill="currentColor" stroke="none"/><circle cx="9" cy="21" r="1.52" fill="currentColor" stroke="none"/><circle cx="15" cy="21" r="1.76" fill="currentColor" stroke="none"/><circle cx="21" cy="21" r="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="read" viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 4.5v15C6 18 9 18 12 20c3-2 6-2 10-.5v-15C20 4 16 3 12 6Zm0 0v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
 
-    <!-- Skip Navigation for Accessibility -->
-    <a href="#about" class="skip-nav" aria-label="Skip to main content">Skip to content</a>
-
-    <div id="preloader">
-        <div class="loader-cube">
-            <div class="loader-cube-face front"></div>
-            <div class="loader-cube-face back"></div>
-            <div class="loader-cube-face right"></div>
-            <div class="loader-cube-face left"></div>
-            <div class="loader-cube-face top"></div>
-            <div class="loader-cube-face bottom"></div>
-        </div>
-    </div>
-
-    <nav id="mainNav">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center">
-                    <a href="#hero" class="font-orbitron text-2xl text-white hover:text-cyan-400 transition duration-300">RT</a>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#hero" class="nav-link active">Home</a>
-                        <a href="#about" class="nav-link">Mission</a>
-                        <a href="#expertise" class="nav-link">Expertise</a>
-                        <a href="#projects" class="nav-link">Projects</a>
-                        <a href="#experience" class="nav-link">Experience</a>
-                        <a href="#vision" class="nav-link">Vision</a>
-                        <a href="#writing" class="nav-link">Writing</a>
-                        <a href="#connect" class="nav-link">Connect</a>
-                    </div>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none focus:text-white">
-                        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div class="md:hidden hidden" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#hero" class="nav-link block">Home</a>
-                <a href="#about" class="nav-link block">Mission</a>
-                <a href="#expertise" class="nav-link block">Expertise</a>
-                <a href="#projects" class="nav-link block">Projects</a>
-                <a href="#experience" class="nav-link block">Experience</a>
-                <a href="#vision" class="nav-link block">Vision</a>
-                <a href="#writing" class="nav-link block">Writing</a>
-                <a href="#connect" class="nav-link block">Connect</a>
-            </div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap mast">
+    <a class="brand" href="#hero" aria-label="Russell Thompson, home"><svg viewBox="0 0 78 42" class="monogram" aria-hidden="true"><path fill="currentColor" d="M9 3h24q12 0 9 12-2 8-11 10l7 13H26l-8-17 1-4h9q4 0 4-4 0-2-3-2H17l-7 27H0Zm34 0h32l-2 9H62l-7 26H45l7-26h-7q1-6-2-9Z"/><circle fill="#60e5ff" cx="69" cy="33" r="5.4"/></svg></a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#hero" aria-current="location">Home</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
     </nav>
-
-    <section id="hero">
-        <canvas id="particle-canvas"></canvas>
-        <div class="hero-content container mx-auto px-4">
-            <img src="avatar.jpg" alt="Russell Thompson - AI and Automation Leader" class="hero-avatar mx-auto" width="170" height="170">
-            <h1 class="font-orbitron hero-title">Russell Thompson</h1>
-            <p id="hero-subtitle-text" class="hero-subtitle"></p>
-            <p class="text-gray-300 mt-4">AI Enablement Lead &middot; since <time datetime="2026-11-02">2 November 2026</time></p>
+    <a class="button contact-link" href="#connect"><svg class="icon"><use href="#envelope"/></svg>Get in touch</a>
+    <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+  <section id="hero" class="hero" aria-labelledby="name">
+    <div class="stage" aria-hidden="true">
+      <canvas id="field"></canvas>
+      <div class="portrait">
+        <svg class="halo" viewBox="0 0 1000 1000" fill="none">
+          <defs>
+            <linearGradient id="prism" x1="0" y1="0.2" x2="1" y2="0.65">
+              <stop stop-color="#4ce9ff"/><stop offset=".29" stop-color="#5aa9ff"/><stop offset=".58" stop-color="#7e67fe"/><stop offset=".85" stop-color="#dd6de7"/><stop offset="1" stop-color="#fb759e"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#prism)">
+            <circle cx="500" cy="435" r="416" opacity=".22" stroke-width=".8"/>
+            <circle cx="500" cy="435" r="395" opacity=".6" stroke-width="7" stroke-dasharray="1 11.41"/>
+            <circle cx="500" cy="435" r="382" stroke-width="1.6" opacity=".9"/>
+            <circle cx="500" cy="435" r="382" stroke-width="8" opacity=".48" style="filter:blur(8px)"/>
+            <circle cx="500" cy="435" r="356" opacity=".3" stroke-width="1"/>
+          </g>
+          <g fill="#b9f9ff"><circle cx="118" cy="435" r="4"/><circle cx="500" cy="53" r="3"/></g>
+          <g fill="#ffd3f4"><circle cx="882" cy="435" r="4"/></g>
+        </svg>
+        <img id="photo" src="assets/russell.webp" width="1254" height="1254" alt="" fetchpriority="high">
+        <canvas id="cloud"></canvas>
+        <div class="glint"></div>
+      </div>
+    </div>
+    <div class="wrap hero-content">
+      <div class="intro">
+        <p class="kicker">AI Enablement Lead</p>
+        <h1 id="name">Russell<br>Thompson<span>.</span></h1>
+        <p class="statement">I lead AI enablement across <strong>Health, Disability and Aging Services.</strong> I was previously Chief Engineer for Defence’s Centralised Processing program.</p>
+        <div class="intro-actions">
+          <a href="#projects" class="button primary"><svg class="icon"><use href="#grid"/></svg>Explore my work</a>
+          <div class="profiles">
+            <a href="https://www.linkedin.com/in/russell-thompson89" aria-label="LinkedIn"><svg class="icon"><use href="#linkedin"/></svg></a>
+            <a href="https://github.com/onekiller89" aria-label="GitHub"><svg class="icon"><use href="#github"/></svg></a>
+            <a href="https://x.com/platformpilot89" aria-label="X"><svg class="icon"><use href="#social-x"/></svg></a>
+          </div>
         </div>
-    </section>
-
-    <section id="about" class="section">
-        <div class="container mx-auto px-4">
-            <h2 class="font-orbitron section-title">My Mission</h2>
-            <div class="max-w-3xl mx-auto text-center text-lg md:text-xl space-y-6">
-                <p>
-                    I build practical AI and automation systems, drawing on engineering leadership across large-scale enterprise services. My focus is to improve <strong class="text-cyan-400">productivity and efficiency</strong> through <strong class="text-cyan-400">innovative technological solutions</strong>.
-                </p>
-                <p>
-                    I believe in a future where intelligent automation and AI are not just tools, but integral partners in achieving unprecedented levels of operational excellence and human potential. My drive is to architect and implement these solutions, fostering a culture of continuous improvement and forward-thinking.
-                </p>
-            </div>
+      </div>
+    </div>
+    <div class="wrap instruments">
+      <div class="location"><svg class="icon"><use href="#loc"/></svg>Canberra, AU <time id="clock"></time></div>
+      <a class="scroll" href="#experience" aria-label="Scroll to experience"><span></span>Scroll</a>
+      <div class="toggles">
+        <button class="effect" id="mode" aria-pressed="false" hidden><svg class="icon"><use href="#point"/></svg><span>Particle mode</span></button>
+        <button class="effect player" id="motion" aria-label="Pause animation" title="Pause animation" hidden><svg viewBox="0 0 24 24" class="icon"><path id="play" d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="experience" class="section">
+    <div class="wrap two-col">
+      <div class="section-intro" id="about">
+        <p class="kicker">Experience</p>
+        <h2>From Defence to<br>AI enablement<span>.</span></h2>
+        <p class="lead">When a team asks me where to start with AI, I ask what they had to do manually today that they’ll have to do again tomorrow.</p>
+      </div>
+      <div class="timeline">
+        <article>
+          <p class="category">Since <time datetime="2026-11-02">2 November 2026</time></p>
+          <h3>AI Enablement Lead</h3>
+          <p class="area">Health, Disability and Aging Services</p>
+          <p>I work with operations and project teams to find where AI can help. We walk through a real task, test a small change and measure the time it takes, including the time someone spends checking the result.</p>
+        </article>
+        <article>
+          <p class="category">Previous role</p>
+          <h3>Chief Engineer &amp; Automation Lead</h3>
+          <p class="area">Centralised Processing (CP) for Defence</p>
+          <p>I led engineering and automation for CP. My team turned repeatable infrastructure requests into self-service workflows, with approvals and checks built into the process.</p>
+        </article>
+        <article>
+          <p class="category">Earlier work</p>
+          <h3>Systems engineering &amp; cybersecurity</h3>
+          <p>I started in infrastructure and systems engineering. Working across operations and security taught me to ask who will support a system after the team that built it moves on.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="projects" class="section projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Projects</p><h2>Selected work<span>.</span></h2></div>
+        <p>Two personal builds I use to explore how much an AI agent should be allowed to do on its own.</p>
+      </div>
+      <div class="showcase">
+        <article class="project">
+          <div class="project-art"><img width="1254" height="1254" loading="lazy" src="assets/projects.webp" alt="A brain formed from strands of blue light"></div>
+          <div class="project-text">
+            <p class="category">Personal knowledge</p>
+            <h3>MegaMind</h3>
+            <p>I built MegaMind to do something useful with the links I save. It turns a video, article or repository into a searchable note in Obsidian and suggests what I could try next.</p>
+            <div class="project-links"><button class="demo" data-demo="mind" aria-haspopup="dialog" hidden><span class="play-icon"></span>Try the workflow</button>
+            <a href="https://github.com/onekiller89/MegaMind" class="source"><svg class="icon"><use href="#github"/></svg>Source</a></div>
+          </div>
+        </article>
+        <article class="project ember">
+          <div class="project-art"><img width="1254" height="1254" loading="lazy" src="assets/projects.webp" alt="Three floating glass layers connected by a beam of light"></div>
+          <div class="project-text">
+            <p class="category">Agent operations</p>
+            <h3>OpenClaw Operations</h3>
+            <p>A scheduled agent can run successfully and still miss the job. I track what I asked it to do, whether it ran and what evidence it can show me when it finishes.</p>
+            <div class="project-links"><button class="demo" data-demo="claw" aria-haspopup="dialog" hidden><span class="play-icon"></span>Try the workflow</button></div>
+          </div>
+        </article>
+      </div>
+      <div class="enterprise" id="expertise">
+        <h3>Enterprise engineering</h3>
+        <div class="stories">
+          <details>
+            <summary>Self-service infrastructure</summary>
+            <p>A server request used to involve an engineer moving information between tools. We connected ServiceNow, Ansible and Python so the same request could drive a repeatable build, with a consistent set of checks.</p>
+          </details>
+          <details>
+            <summary>AI-assisted incident triage</summary>
+            <p>I led work to bring AI into everyday engineering tasks, including incident triage, code review and documentation. For triage, the useful first step is to put the relevant evidence in front of the person who has to make the call.</p>
+          </details>
+          <details>
+            <summary>Internal developer platform</summary>
+            <p>I built a platform that gave developers a standard way to provision infrastructure and deploy changes. We used Terraform, Kubernetes and delivery pipelines to run compliance checks as part of the deployment.</p>
+          </details>
+          <details>
+            <summary>Network anomaly detection</summary>
+            <p>I designed a machine learning pipeline that flagged unusual patterns in network traffic and fed the results into the monitoring tools analysts already used. It helped them spend less time chasing false alarms.</p>
+          </details>
         </div>
-    </section>
-
-    <section id="expertise" class="section bg-opacity-50" style="background-color: rgba(17, 24, 39, 0.5);">
-        <div class="container mx-auto px-4">
-            <h2 class="font-orbitron section-title">Core Competencies</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-3">AI & Automation Strategy</h3>
-                    <p class="text-gray-300">Designing and deploying AI-driven automation to streamline complex workflows and boost operational output across enterprise environments.</p>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-3">DevSecOps & SRE</h3>
-                    <p class="text-gray-300">Integrating security and reliability into the entire development lifecycle for robust, resilient systems serving critical government clients.</p>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-3">Platform Engineering</h3>
-                    <p class="text-gray-300">Building internal developer platforms that automate tedious tasks, reduce cognitive load, and accelerate application delivery.</p>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-3">Agile & Disciplined Agile</h3>
-                    <p class="text-gray-300">Championing agile methodologies to foster adaptive, collaborative, and high-performing teams at enterprise scale.</p>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-3">ITSM & Service Delivery</h3>
-                    <p class="text-gray-300">Optimising IT service management processes for excellence in delivery and user satisfaction across large-scale engagements.</p>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-3">Innovation Leadership</h3>
-                    <p class="text-gray-300">Driving adoption of emerging technologies and fostering a culture of continuous improvement within organisations.</p>
-                </div>
-            </div>
-
-            <!-- Technology & Tools -->
-            <h3 class="font-orbitron text-2xl text-white text-center mb-8" style="text-shadow: 0 0 10px #007bff;">Technologies & Tools</h3>
-            <div class="max-w-4xl mx-auto">
-                <span class="tech-category">AI & Automation</span>
-                <div class="tech-grid mb-8">
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="ChatGPT & LLMs">&#x1F9E0;</div><div class="tech-label">LLMs / GPT</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Python">&#x1F40D;</div><div class="tech-label">Python</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Ansible">&#x2699;&#xFE0F;</div><div class="tech-label">Ansible</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Power Automate">&#x26A1;</div><div class="tech-label">Power Automate</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="ServiceNow">&#x1F4CB;</div><div class="tech-label">ServiceNow</div></div>
-                </div>
-                <span class="tech-category">DevSecOps & Platform</span>
-                <div class="tech-grid mb-8">
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Docker">&#x1F433;</div><div class="tech-label">Docker</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Kubernetes">&#x2638;&#xFE0F;</div><div class="tech-label">Kubernetes</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Terraform">&#x1F3D7;&#xFE0F;</div><div class="tech-label">Terraform</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="CI/CD Pipelines">&#x1F504;</div><div class="tech-label">CI/CD</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Git">&#x1F500;</div><div class="tech-label">Git</div></div>
-                </div>
-                <span class="tech-category">Cloud & Infrastructure</span>
-                <div class="tech-grid">
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Azure">&#x2601;&#xFE0F;</div><div class="tech-label">Azure</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="AWS">&#x1F310;</div><div class="tech-label">AWS</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Linux">&#x1F427;</div><div class="tech-label">Linux</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Networking">&#x1F5A7;</div><div class="tech-label">Networking</div></div>
-                    <div class="tech-item"><div class="tech-icon" role="img" aria-label="Monitoring">&#x1F4CA;</div><div class="tech-label">Monitoring</div></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="section">
-        <div class="container mx-auto px-4">
-            <h2 class="font-orbitron section-title">Experience Snapshot</h2>
-            <div class="timeline">
-                <div class="timeline-item timeline-left">
-                    <div class="timeline-content custom-card">
-                        <h3 class="font-orbitron text-xl mb-1">Chief Engineer & Automation Lead (Previous Role)</h3>
-                        <p class="text-sm text-gray-400 mb-2">Fortune 500 Technology Company (Serving Federal Government Clients)</p>
-                        <p class="text-gray-300">Spearheaded strategic automation initiatives and provided engineering leadership to enhance IT service delivery for critical national clients. Drove adoption of AI and modern engineering practices to achieve significant productivity and efficiency gains.</p>
-                    </div>
-                </div>
-                <div class="timeline-item timeline-right">
-                     <div class="timeline-content custom-card">
-                        <h3 class="font-orbitron text-xl mb-1">Previous Roles (Summary)</h3>
-                        <p class="text-sm text-gray-400 mb-2">Various Engineering & Leadership Positions</p>
-                        <p class="text-gray-300">A progressive career marked by increasing responsibility in IT infrastructure, cybersecurity specialist roles, systems engineering, and technical leadership, consistently focused on leveraging technology for business improvement and operational excellence.</p>
-                    </div>
-                </div>
-                </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section">
-        <div class="container mx-auto px-4">
-            <h2 class="font-orbitron section-title">Key Projects & Achievements</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-2">MegaMind</h3>
-                    <p class="text-sm text-gray-400 mb-3">Personal knowledge extraction project</p>
-                    <p class="text-gray-300 mb-4">Turns saved resources into searchable notes and candidate actions, with structured extraction, an Obsidian knowledge library, and review before generated suggestions become commitments.</p>
-                    <a href="https://github.com/onekiller89/MegaMind" target="_blank" rel="noopener noreferrer" class="text-cyan-400">Explore the public project</a>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-2">OpenClaw Operations</h3>
-                    <p class="text-sm text-gray-400 mb-3">Personal AI workflow platform</p>
-                    <p class="text-gray-300 mb-4">Connects local knowledge, scheduled reviews, and specialist workflows with explicit approval boundaries. Configuration, service activity, and verified task completion are tracked separately.</p>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-2">AI-Powered Anomaly Detection</h3>
-                    <p class="text-sm text-gray-400 mb-3">Lead Architect | Federal Government Client</p>
-                    <p class="text-gray-300 mb-4">Designed and implemented a machine learning pipeline for proactive anomaly detection in network traffic, integrating with existing SIEM tooling. Reduced critical incident response times by 30% and cut false-positive alerts, freeing up analyst capacity.</p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto;">
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">Python</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">ML Ops</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">SIEM</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">Cybersecurity</span>
-                    </div>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-2">Enterprise Automation Framework</h3>
-                    <p class="text-sm text-gray-400 mb-3">Automation Lead | Fortune 500 Company</p>
-                    <p class="text-gray-300 mb-4">Architected a reusable automation framework using Ansible, Python, and ServiceNow integrations to standardise infrastructure provisioning and ITSM workflows. Delivered a 25% efficiency gain across multiple operations teams.</p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto;">
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">Ansible</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">ServiceNow</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">Python</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">CI/CD</span>
-                    </div>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-2">Internal Developer Platform</h3>
-                    <p class="text-sm text-gray-400 mb-3">Platform Lead | Enterprise Scale</p>
-                    <p class="text-gray-300 mb-4">Built an internal developer platform to reduce cognitive load on engineering teams, providing self-service infrastructure provisioning, automated compliance checks, and standardised deployment pipelines.</p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto;">
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">Kubernetes</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">Terraform</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">Docker</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">GitOps</span>
-                    </div>
-                </div>
-                <div class="custom-card p-6 rounded-lg">
-                    <h3 class="font-orbitron text-xl text-cyan-400 mb-2">AI Integration for DevOps</h3>
-                    <p class="text-sm text-gray-400 mb-3">Technical Lead | Cross-functional Initiative</p>
-                    <p class="text-gray-300 mb-4">Led the integration of LLM-based tools into the DevOps lifecycle, enabling AI-assisted code review, automated documentation generation, and intelligent incident triage across engineering teams.</p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto;">
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">LLMs</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">DevOps</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">Automation</span>
-                        <span class="inline-block bg-cyan-700 bg-opacity-70 text-cyan-100 text-xs px-3 py-1 rounded-full">CI/CD</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="vision" class="section bg-opacity-50" style="background-color: rgba(17, 24, 39, 0.5);">
-        <div class="container mx-auto px-4">
-            <h2 class="font-orbitron section-title">The AI Frontier & Beyond</h2>
-            <div class="max-w-4xl mx-auto text-center text-lg md:text-xl space-y-6">
-                <p>
-                    We are at the cusp of a new technological epoch, powered by <strong class="text-cyan-400">Artificial Intelligence</strong>. My vision is to be a key architect in this transformation, leading the charge within organisations to harness AI for practical, high-impact use cases. It's about more than just technology; it's about <strong class="text-cyan-400">reshaping how we work, solve problems, and create value</strong>.
-                </p>
-                <p>
-                    Beyond my corporate role, I am keenly exploring the entrepreneurial landscape, particularly how to <strong class="text-cyan-400">make the most of the AI wave</strong>, much like the pioneers of the dot-com era. My goal is to build ventures that not only innovate and also create a lasting legacy.
-                </p>
-                <p class="text-xl md:text-2xl font-orbitron text-blue-400">
-                    "The future belongs to those who can see the potential of today's innovations and have the courage to build tomorrow's realities."
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="writing" class="section">
-        <div class="container mx-auto px-4">
-            <h2 class="font-orbitron section-title">Writing & Insights</h2>
-            <p class="text-center text-lg text-gray-300 mb-8 max-w-2xl mx-auto">Exploring the intersection of AI, automation, and platform engineering on the <a href="https://platformpilot.blogspot.com/" target="_blank" rel="noopener noreferrer" style="color: #00ffff; text-decoration: none; border-bottom: 1px solid rgba(0,255,255,0.3);">AIAfterHours</a> blog.</p>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto">
-                <a href="blog/ai-agents-2026.html" class="blog-card p-6 rounded-lg">
-                    <span class="blog-date">Feb 2026</span>
-                    <h3 class="font-orbitron text-lg text-cyan-400 mt-2 mb-2">AI Agents Are Here. Now What?</h3>
-                    <p class="text-gray-300 text-sm">The shift from chatbots to autonomous AI agents is rewriting enterprise engineering. What it means for platform teams and automation leaders.</p>
-                </a>
-                <a href="https://platformpilot.blogspot.com/2024/11/from-science-fiction-to-reality.html" target="_blank" rel="noopener noreferrer" class="blog-card p-6 rounded-lg">
-                    <span class="blog-date">Nov 2024</span>
-                    <h3 class="font-orbitron text-lg text-cyan-400 mt-2 mb-2">From Science Fiction to Reality</h3>
-                    <p class="text-gray-300 text-sm">How AI is transforming vision into practical reality — the evolution from narrow AI toward AGI and its potential to reshape society.</p>
-                </a>
-                <a href="https://platformpilot.blogspot.com/2023/10/the-future-of-infrastructure-automation.html" target="_blank" rel="noopener noreferrer" class="blog-card p-6 rounded-lg">
-                    <span class="blog-date">Oct 2023</span>
-                    <h3 class="font-orbitron text-lg text-cyan-400 mt-2 mb-2">Future of Infrastructure Automation</h3>
-                    <p class="text-gray-300 text-sm">Exploring how generative AI is transforming infrastructure management — writing code, generating configs, and predicting bottlenecks.</p>
-                </a>
-            </div>
-            <div class="text-center mt-8">
-                <a href="https://platformpilot.blogspot.com/" target="_blank" rel="noopener noreferrer" class="btn-futuristic" aria-label="Read all articles on the AIAfterHours blog">
-                    Read All Articles
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="connect" class="section">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="font-orbitron section-title">Let's Innovate Together</h2>
-            <p class="max-w-2xl mx-auto text-lg md:text-xl mb-8">
-                I'm always open to discussing new ideas, transformative projects, or opportunities to collaborate on groundbreaking solutions. If you're passionate about AI, automation, and shaping the future of technology, let's connect.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-                <a href="https://www.linkedin.com/in/russell-thompson89" target="_blank" rel="noopener noreferrer" class="btn-futuristic w-full sm:w-auto" aria-label="Connect with Russell Thompson on LinkedIn">
-                    Connect on LinkedIn
-                </a>
-                <a href="https://x.com/platformpilot89" target="_blank" rel="noopener noreferrer" class="btn-futuristic w-full sm:w-auto" aria-label="Connect with Russell Thompson on X (formerly Twitter)">
-                    Connect on X
-                </a>
-            </div>
-             <p class="mt-12 text-gray-400 text-sm">
-                Seeking to leverage expertise in AI and automation for strategic partnerships and entrepreneurial ventures.
-            </p>
-        </div>
-    </section>
-
-    <footer class="text-center text-gray-400">
-        <p>&copy; <span id="currentYear"></span> Russell Thompson. Architecting the Future.</p>
-        <p class="text-xs mt-1">Designed with a futuristic vision.</p>
-    </footer>
-
-    <script>
-        // --- Preloader ---
-        window.addEventListener('load', () => {
-            const preloader = document.getElementById('preloader');
-            if (preloader) {
-                preloader.classList.add('loaded');
-            }
-        });
-
-        // --- Navigation Scroll Effect & Active Link ---
-        const nav = document.getElementById('mainNav');
-        const navLinks = nav.querySelectorAll('.nav-link'); // Selects all nav links, including mobile
-        const desktopNavLinks = nav.querySelectorAll('.hidden.md\\:block .nav-link'); // Desktop only
-        const mobileNavLinks = nav.querySelectorAll('#mobile-menu .nav-link'); // Mobile only
-        const sections = document.querySelectorAll('section[id]');
-        const sectionOffsets = {};
-
-        function cacheSectionOffsets() {
-            sections.forEach(section => {
-                sectionOffsets[section.getAttribute('id')] = section.offsetTop;
-            });
-        }
-
-        function updateActiveLink() {
-            let currentSectionId = '';
-            const navHeight = nav.offsetHeight;
-
-            for (const [id, offsetTop] of Object.entries(sectionOffsets)) {
-            if (sections.length > 0 && window.scrollY < sections[0].offsetTop - navHeight - 50) {
-                    currentSectionId = id;
-                }
-            }
-
-            // If no section is actively scrolled to the top (e.g., very top of page), default to the first section dynamically
-            const firstSection = sections[0];
-            if (firstSection && window.scrollY < sectionOffsets[firstSection.getAttribute('id')] - navHeight - 50) {
-                currentSectionId = firstSection.getAttribute('id');
-            }
-
-            navLinks.forEach(link => {
-                if (link.classList.contains('active')) {
-                    link.classList.remove('active');
-                }
-                const linkHref = link.getAttribute('href');
-                if (linkHref && linkHref.substring(1) === currentSectionId) {
-                    link.classList.add('active');
-                }
-            });
-        }
-
-        window.addEventListener('resize', cacheSectionOffsets);
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-            updateActiveLink();
-        });
-
-        // Cache offsets on load
-        window.addEventListener('load', cacheSectionOffsets);
-        
-        // Smooth scroll for nav links
-        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => { // More specific selector
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    const mobileMenu = document.getElementById('mobile-menu');
-                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden'); // Close mobile menu on click
-                    }
-                    window.scrollTo({
-                        top: targetElement.offsetTop - nav.offsetHeight,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-
-        // --- Mobile Menu Toggle ---
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenuButton && mobileMenu) {
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-        }
-
-
-        // --- Hero Subtitle Typing Effect ---
-        const subtitleText = "AI & Automation Leader | Practical AI Enablement";
-        const subtitleElement = document.getElementById('hero-subtitle-text');
-        let charIndex = 0;
-
-        function typeSubtitle() {
-            if (subtitleElement && charIndex < subtitleText.length) {
-                subtitleElement.textContent += subtitleText.charAt(charIndex);
-                charIndex++;
-                setTimeout(typeSubtitle, 70); // Adjust typing speed here
-            }
-        }
-        // Start typing effect after a short delay for page load
-        if (document.readyState === 'complete') {
-            setTimeout(typeSubtitle, 500);
-        } else {
-            window.addEventListener('load', () => setTimeout(typeSubtitle, 500));
-        }
-
-
-        // --- Particle Animation for Hero Background ---
-        const canvas = document.getElementById('particle-canvas');
-        if (canvas) {
-            const ctx = canvas.getContext('2d');
-            let particlesArray;
-            const heroSection = document.getElementById('hero'); // Define heroSection here
-
-            // Mouse position object
-            const mouse = {
-                x: null,
-                y: null,
-                radius: 80 // Radius of influence for mouse interaction (pixels)
-            };
-
-            canvas.addEventListener('mousemove', (event) => { // Listen on canvas for more accurate relative coords
-                const rect = canvas.getBoundingClientRect();
-                mouse.x = event.clientX - rect.left;
-                mouse.y = event.clientY - rect.top;
-            });
-            canvas.addEventListener('mouseleave', () => { // Reset mouse when it leaves canvas
-                mouse.x = null;
-                mouse.y = null;
-            });
-
-            // Set canvas dimensions
-            function resizeCanvas() {
-                canvas.width = heroSection.offsetWidth; // Use offsetWidth for full element width
-                canvas.height = heroSection.offsetHeight; // Use offsetHeight for full element height
-            }
-
-
-            // Particle class
-            class Particle {
-                constructor(x, y, directionX, directionY, size, color) {
-                    this.x = x;
-                    this.y = y;
-                    this.directionX = directionX;
-                    this.directionY = directionY;
-                    this.size = size;
-                    this.color = color;
-                }
-
-                draw() {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-                    ctx.fillStyle = this.color;
-                    ctx.fill();
-                }
-
-                update() {
-                    // Wall collision
-                    if (this.x + this.size > canvas.width || this.x - this.size < 0) {
-                        this.directionX = -this.directionX;
-                    }
-                    if (this.y + this.size > canvas.height || this.y - this.size < 0) {
-                        this.directionY = -this.directionY;
-                    }
-
-                    // Mouse interaction - repel
-                    if (mouse.x !== null && mouse.y !== null) {
-                        let dx = mouse.x - this.x;
-                        let dy = mouse.y - this.y;
-                        let distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < mouse.radius + this.size) { // Check if particle is within mouse radius
-                            let forceDirectionX = dx / distance;
-                            let forceDirectionY = dy / distance;
-                            
-                            // Calculate force: stronger when closer, weaker when further
-                            // (mouse.radius - distance) ensures force is positive when inside radius
-                            let force = (mouse.radius - distance) / mouse.radius; 
-                            
-                            // Apply force to move particle away from mouse
-                            // The multiplier (e.g., 0.8 or 1) adjusts repulsion strength
-                            this.x -= forceDirectionX * force * 0.8 * (this.directionX !== 0 ? Math.abs(this.directionX*2) : 1) ; // Modulate by existing speed slightly
-                            this.y -= forceDirectionY * force * 0.8 * (this.directionY !== 0 ? Math.abs(this.directionY*2) : 1) ;
-                        }
-                    }
-                    // Move particle
-                    this.x += this.directionX;
-                    this.y += this.directionY;
-                    this.draw();
-                }
-            }
-
-            // Create particle array
-            function initParticles() {
-                particlesArray = [];
-                let numberOfParticles = (canvas.height * canvas.width) / 12000; // Adjusted density
-                if (numberOfParticles > 100) numberOfParticles = 100; // Cap particles slightly lower for performance with interaction
-                if (numberOfParticles < 40) numberOfParticles = 40; // Minimum particles
-                for (let i = 0; i < numberOfParticles; i++) {
-                    let size = (Math.random() * 1.5) + 0.5; // Slightly smaller particles
-                    let x = Math.random() * (canvas.width - size * 2) + size; // Ensure within bounds
-                    let y = Math.random() * (canvas.height - size * 2) + size; // Ensure within bounds
-                    let directionX = (Math.random() * 0.3) - 0.15; // Slower movement
-                    let directionY = (Math.random() * 0.3) - 0.15;
-                    let color = 'rgba(0, 255, 255, 0.5)'; // Cyan with opacity
-
-                    particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
-                }
-            }
-
-            // Animation loop
-            function animateParticles() {
-                requestAnimationFrame(animateParticles);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                for (let i = 0; i < particlesArray.length; i++) {
-                    particlesArray[i].update();
-                }
-                connectParticles();
-            }
-            
-            // Connect particles
-            function connectParticles(){
-                let opacityValue = 1;
-                const connectDistance = Math.min(canvas.width, canvas.height) / 7; // Responsive connect distance
-                const connectDistanceSquared = connectDistance * connectDistance;
-
-                for (let a = 0; a < particlesArray.length; a++) {
-                    for (let b = a + 1; b < particlesArray.length; b++) { // Start b from a + 1
-                        let distanceSquared = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
-                                     + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
-                        
-                        if (distanceSquared < connectDistanceSquared) { // Compare squared distances
-                             opacityValue = 1 - (distanceSquared / (connectDistanceSquared * 0.8)); // Adjusted opacity calculation
-                             if (opacityValue < 0) opacityValue = 0;
-                             if (opacityValue > 0.25) opacityValue = 0.25; // Cap max opacity for subtle lines
-                             ctx.strokeStyle = `rgba(0, 123, 255, ${opacityValue})`; // Blue lines
-                             ctx.lineWidth = 0.3; // Thinner lines
-                             ctx.beginPath();
-                             ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                             ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-                             ctx.stroke();
-                        }
-                    }
-                }
-            }
-
-            // Resize event
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-                initParticles(); 
-            });
-            
-            // Initial setup
-            if (document.readyState === 'complete') {
-                resizeCanvas();
-                initParticles();
-                animateParticles();
-            } else {
-                 window.addEventListener('load', () => {
-                    resizeCanvas();
-                    initParticles();
-                    animateParticles();
-                });
-            }
-        }
-
-
-        // --- Scroll Animations for Sections ---
-        const scrollSections = document.querySelectorAll('.section');
-
-        const sectionObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.15 }); // Trigger when 15% of the section is visible
-
-        scrollSections.forEach(section => {
-            sectionObserver.observe(section);
-        });
-
-        // --- Footer Current Year ---
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-        
-        // Call updateActiveLink on load as well to set initial state
-        window.addEventListener('load', updateActiveLink);
-
-    </script>
+      </div>
+    </div>
+  </section>
+  <section id="writing" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Writing</p><h2>AI After Hours<span>.</span></h2></div>
+        <a class="button" href="https://platformpilot.blogspot.com/"><svg class="icon"><use href="#read"/></svg>Visit the blog</a>
+      </div>
+      <div class="reading">
+        <a href="blog/review-time.html" id="vision"><time datetime="2026-12">Dec 2026</time><div><h3>Did the AI actually save you time?</h3><p>Count the minutes spent checking the answer. Then check who picked up the extra work.</p></div><svg class="icon"><use href="#read"/></svg></a>
+        <a href="blog/ai-agents-2026.html"><time datetime="2026-02">Feb 2026</time><div><h3>AI Agents Are Here. Now What?</h3><p>How much authority should an agent have in a production environment?</p></div><svg class="icon"><use href="#read"/></svg></a>
+        <a href="https://platformpilot.blogspot.com/2024/11/from-science-fiction-to-reality.html"><time datetime="2024-11">Nov 2024</time><div><h3>From Science Fiction to Reality</h3><p>What changes as AI takes on a wider range of tasks?</p></div><svg class="icon"><use href="#read"/></svg></a>
+        <a href="https://platformpilot.blogspot.com/2023/10/the-future-of-infrastructure-automation.html"><time datetime="2023-10">Oct 2023</time><div><h3>The Future of Infrastructure Automation</h3><p>Where generative AI fits into writing code and managing infrastructure.</p></div><svg class="icon"><use href="#read"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section id="connect" class="section contact">
+    <div class="wrap">
+      <p class="kicker">Get in touch</p>
+      <h2>What are you building<span>?</span></h2>
+      <p class="lead">If you’re trying to get a team out of repetitive work, I’d like to hear what you’ve tried and where you got stuck.</p>
+      <div class="contact-actions">
+        <a class="button primary" href="https://www.linkedin.com/in/russell-thompson89"><svg class="icon"><use href="#linkedin"/></svg>Connect on LinkedIn</a>
+        <a class="source" href="https://x.com/platformpilot89"><svg class="icon"><use href="#social-x"/></svg>@platformpilot89</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap base"><a class="brand" href="#hero" aria-label="Back to top"><svg viewBox="0 0 78 42" class="monogram" aria-hidden="true"><path fill="currentColor" d="M9 3h24q12 0 9 12-2 8-11 10l7 13H26l-8-17 1-4h9q4 0 4-4 0-2-3-2H17l-7 27H0Zm34 0h32l-2 9H62l-7 26H45l7-26h-7q1-6-2-9Z"/><circle fill="#60e5ff" cx="69" cy="33" r="5.4"/></svg></a><small>© 2026 Russell Thompson</small><small>Canberra, Australia</small></footer>
+<dialog id="demo" aria-labelledby="demo-title">
+  <form method="dialog"><button class="dismiss" aria-label="Close example" autofocus><svg class="icon"><use href="#close"/></svg></button></form>
+  <div id="demo-content"></div>
+</dialog>
 </body>
 </html>

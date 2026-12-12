@@ -1,8 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0a0c10"/>
-  <rect x="20" y="20" width="1160" height="590" rx="16" fill="none" stroke="#007bff" stroke-width="2" opacity="0.4"/>
-  <text x="600" y="260" font-family="monospace" font-size="72" font-weight="bold" fill="#ffffff" text-anchor="middle">Russell Thompson</text>
-  <text x="600" y="340" font-family="monospace" font-size="28" fill="#00ffff" text-anchor="middle">Chief Engineer &amp; Automation Lead</text>
-  <text x="600" y="400" font-family="monospace" font-size="20" fill="#9ca3af" text-anchor="middle">AI | DevSecOps | Platform Engineering</text>
-  <line x1="400" y1="370" x2="800" y2="370" stroke="#007bff" stroke-width="1" opacity="0.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+<title>Russell Thompson | AI Enablement Lead</title>
+<defs>
+  <linearGradient id="light"><stop stop-color="#58dffc"/><stop offset=".55" stop-color="#7266f2"/><stop offset="1" stop-color="#e766c6"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="black"/><stop offset=".17" stop-color="white"/><stop offset=".84" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+  <mask id="blend"><rect x="540" width="720" height="630" fill="url(#edge)"/></mask>
+</defs>
+<rect width="1200" height="630" fill="#06080c"/>
+<image xlink:href="assets/russell.webp" x="540" y="0" width="720" height="720" mask="url(#blend)"/>
+<g fill="none" stroke="url(#light)">
+  <path d="M691 477 A263 263 0 1 1 1091 477" stroke-width="1.4"/>
+  <path d="M684 483 A275 275 0 1 1 1098 483" stroke-width="5" stroke-dasharray="1 9" opacity=".67"/>
+</g>
+<g transform="translate(72 57)" fill="white"><path fill="white" d="M9 3h24q12 0 9 12-2 8-11 10l7 13H26l-8-17 1-4h9q4 0 4-4 0-2-3-2H17l-7 27H0Zm34 0h32l-2 9H62l-7 26H45l7-26h-7q1-6-2-9Z"/><circle fill="#60e5ff" cx="69" cy="33" r="5.4"/></g>
+<path d="M72 195h45" stroke="#65e5ff" stroke-width="3"/>
+<text font-family="DM Mono,monospace" x="133" y="202" fill="#65e5ff" font-size="20" letter-spacing="3">AI ENABLEMENT LEAD</text>
+<g font-family="DM Sans,Arial,sans-serif">
+  <g fill="#fff" font-weight="bold" font-size="106" letter-spacing="-7">
+    <text x="67" y="323">Russell</text><text x="67" y="426">Thompson<tspan fill="#65e5ff">.</tspan></text>
+  </g>
+  <text x="72" y="502" font-size="25" fill="#c6cdda">Health, Disability and Aging Services</text>
+  <text x="72" y="548" font-size="22" fill="#98a8c0">Canberra, Australia</text>
+</g>
 </svg>

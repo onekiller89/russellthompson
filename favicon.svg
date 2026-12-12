@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0a0c10"/>
-  <text x="32" y="44" font-family="'Courier New', monospace" font-size="32" font-weight="bold" fill="#00ffff" text-anchor="middle">RT</text>
-  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#007bff" stroke-width="2" opacity="0.6"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -26 94 94" class="monogram" aria-hidden="true"><rect x="-8" y="-26" width="94" height="94" rx="19" fill="#070b10"/><path fill="#ffffff" d="M9 3h24q12 0 9 12-2 8-11 10l7 13H26l-8-17 1-4h9q4 0 4-4 0-2-3-2H17l-7 27H0Zm34 0h32l-2 9H62l-7 26H45l7-26h-7q1-6-2-9Z"/><circle fill="#60e5ff" cx="69" cy="33" r="5.4"/></svg>
