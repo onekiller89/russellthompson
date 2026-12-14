@@ -202,7 +202,23 @@ dialog h3{font-size:1.48rem;margin-bottom:.8rem}
 .demo-body{border-left:2px solid var(--accent);background:#ffffff06;padding:1rem 1.25rem;margin:1.2rem 0 .7rem}
 .demo-body strong{display:block;color:var(--ink);margin-bottom:.25rem}
 .demo-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.demo-controls .button:hover{transform:none}
 .demo-controls .button{min-height:2.9rem;font-size:.94rem;padding:.6rem 1.2rem}
+.project#change-review{scroll-margin-top:6rem}
+dialog.ember .category{padding-right:2.5rem}
+dialog.ember h2{font-size:clamp(1.65rem,5vw,2.35rem);margin:.6rem 0 1rem}
+dialog.ember h3{font-size:1.28rem}
+dialog.ember .progress{margin:.8rem 0 1.2rem}
+.evidence{margin:1rem 0}
+.evidence summary{font-size:1rem;min-height:3rem;padding:.55rem 0;letter-spacing:0}
+.evidence p{font-size:1rem;line-height:1.5;padding:0 .5rem .85rem 0}
+.evidence summary:before{content:'';border:1px solid var(--muted);width:.55rem;height:.55rem;border-radius:50%;flex:none}
+.evidence summary:after{margin-left:auto}
+.evidence summary:focus{outline:2px solid var(--accent);outline-offset:3px}
+.evidence .seen summary:before{background:var(--accent);border-color:var(--accent)}
+.review-note{font-size:.9rem}
+dialog.ember .demo-controls{margin-top:.75rem;gap:.5rem}
+dialog.ember .button{padding:.6rem .9rem;white-space:normal}
 @media(max-width:940px){
  .two-col{grid-template-columns:41% 1fr;gap:5%}
  .section-head>p{max-width:21em}

@@ -24,8 +24,8 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Russell Thompson","jobTitle":"AI Enablement Lead","url":"https://russellthompson.pages.dev/","image":"https://russellthompson.pages.dev/assets/russell.webp","description":"AI Enablement Lead in Health, Disability and Aging Services. Previously Chief Engineer for Defence’s Centralised Processing program.","sameAs":["https://www.linkedin.com/in/russell-thompson89","https://github.com/onekiller89","https://x.com/platformpilot89","https://platformpilot.blogspot.com/"]}
   </script>
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=review1">
+  <script src="portfolio.js?v=review1" defer></script>
   <script src="art.js" defer></script>
 </head>
 <body>
@@ -137,7 +137,7 @@
     <div class="wrap">
       <div class="section-head">
         <div><p class="kicker">Projects</p><h2>Selected work<span>.</span></h2></div>
-        <p>Two personal builds I use to explore how much an AI agent should be allowed to do on its own.</p>
+        <p>I use MegaMind to decide what’s worth exploring. In the Change Review Lab, you decide what’s safe to release.</p>
       </div>
       <div class="showcase">
         <article class="project">
@@ -150,13 +150,13 @@
             <a href="https://github.com/onekiller89/MegaMind" class="source"><svg class="icon"><use href="#github"/></svg>Source</a></div>
           </div>
         </article>
-        <article class="project ember">
+        <article class="project ember" id="change-review">
           <div class="project-art"><img width="1254" height="1254" loading="lazy" src="assets/projects.webp" alt="Three floating glass layers connected by a beam of light"></div>
           <div class="project-text">
-            <p class="category">Agent operations</p>
-            <h3>OpenClaw Operations</h3>
-            <p>A scheduled agent can run successfully and still miss the job. I track what I asked it to do, whether it ran and what evidence it can show me when it finishes.</p>
-            <div class="project-links"><button class="demo" data-demo="claw" aria-haspopup="dialog" hidden><span class="play-icon"></span>Try the workflow</button></div>
+            <p class="category">Interactive simulation</p>
+            <h3>Change Review Lab</h3>
+            <p>An AI draft says a release is ready. Would you sign it off? Check the evidence &amp; make the call on three fictional changes. Nothing leaves your browser.</p>
+            <div class="project-links"><button class="demo" data-demo="review" aria-haspopup="dialog" hidden><span class="play-icon"></span>Take the reviewer’s seat</button></div>
           </div>
         </article>
       </div>
@@ -164,20 +164,20 @@
         <h3>Enterprise engineering</h3>
         <div class="stories">
           <details>
-            <summary>Self-service infrastructure</summary>
-            <p>A server request used to involve an engineer moving information between tools. We connected ServiceNow, Ansible and Python so the same request could drive a repeatable build, with a consistent set of checks.</p>
+            <summary>Self-service server builds</summary>
+            <p>I led the team that connected ServiceNow requests to automated Windows &amp; Linux builds. We also gave teams a way to expand storage, take snapshots &amp; retire servers through the same catalogue.</p>
           </details>
           <details>
             <summary>AI-assisted incident triage</summary>
-            <p>I led work to bring AI into everyday engineering tasks, including incident triage, code review and documentation. For triage, the useful first step is to put the relevant evidence in front of the person who has to make the call.</p>
+            <p>As part of an AI proof of concept, I explored how to help engineers triage incidents. My starting point was a question: can an engineer check the evidence behind a suggested cause before acting on it?</p>
           </details>
           <details>
-            <summary>Internal developer platform</summary>
-            <p>I built a platform that gave developers a standard way to provision infrastructure and deploy changes. We used Terraform, Kubernetes and delivery pipelines to run compliance checks as part of the deployment.</p>
+            <summary>Copilot for engineering reviews</summary>
+            <p>I helped trial a Copilot workflow for drafting change requests &amp; reviewing engineering submissions. A draft can read well and still miss a rollback plan. The reviewer needs to be able to spot that gap before signing off.</p>
           </details>
           <details>
-            <summary>Network anomaly detection</summary>
-            <p>I designed a machine learning pipeline that flagged unusual patterns in network traffic and fed the results into the monitoring tools analysts already used. It helped them spend less time chasing false alarms.</p>
+            <summary>Firewall rule lookup &amp; IP analysis</summary>
+            <p>Before requesting a new firewall rule, engineers need to know what’s already in place. My team delivered tools to look up existing rules &amp; analyse IP addresses so engineers could check that for themselves.</p>
           </details>
         </div>
       </div>
