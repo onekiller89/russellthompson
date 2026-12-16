@@ -321,3 +321,5 @@ dialog.process #demo-content>p:not(.category){max-width:48rem}
  .process .choices span{font-size:.875rem}
  .process .demo-controls .button{flex:1 1 auto}
 }
+
+@media(max-width:480px){dialog.process h2{margin-top:1.65rem}}
