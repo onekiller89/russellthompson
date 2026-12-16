@@ -266,3 +266,58 @@ dialog.ember .button{padding:.6rem .9rem;white-space:normal}
 #total.negative{color:#ff987b}
 .reset{font-size:.92rem;min-height:2.6rem}
 
+
+/* Engineering process simulation */
+.process{--accent:#bba6ff}
+.project.process{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;scroll-margin-top:1.4rem;background:linear-gradient(110deg,#0e1520,#0e111f 52%,#090b15)}
+.process .project-art{grid-area:1/2;aspect-ratio:1.6;background:none}
+.process .project-art img{transform-origin:center}
+.process .project-text{grid-area:1/1;padding-right:0}
+.process .project-text h3{font-size:clamp(2rem,3.7vw,3.65rem)}
+.process .demo{background:var(--accent);color:#150e29;padding:.55rem 1.25rem;border-radius:3rem;min-height:3rem;flex-wrap:nowrap;text-align:left;line-height:1.25}
+.process .demo:hover{background:#d8ccff}
+.process .play-icon{flex:none}
+dialog.process{width:min(94%,62rem);padding:clamp(1.1rem,2.8vw,2.1rem)}
+dialog.process .category{font:400 .78rem/1.5 var(--mono);letter-spacing:.09em;color:var(--accent)}
+dialog.process #demo-content>.category{padding-right:2.8rem}
+dialog.process h2{font-size:clamp(1.6rem,3.8vw,2.25rem);margin:.8rem 0;letter-spacing:-.042em}
+dialog.process #demo-content>p:not(.category){max-width:48rem}
+.process .pack,.process .assessment,.process .brief{margin-top:1.2rem}
+.process fieldset{margin:0;padding:0;border:0;min-width:0}
+.process fieldset+fieldset{margin-top:1rem}
+.process legend{font-size:1.1rem;font-weight:700;letter-spacing:-.025em;padding:0}
+.process fieldset p{font-size:.94rem}
+.process .record{color:#d3cbf7}
+.process .choices{display:flex;flex-wrap:wrap;gap:.45rem;margin:.45rem 0}
+.process .choices label{position:relative;flex:1;display:flex;min-width:min(100%,9.6rem);cursor:pointer}
+.process .choices input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.process .choices span{width:100%;border:1px solid #ffffff45;border-radius:.6rem;display:flex;align-items:center;justify-content:center;padding:.45rem .35rem;min-height:2.75rem;line-height:1.2;text-align:center;font-size:.93rem}
+.process .choices input:checked+span{color:#14111c;background:#cebcff;border-color:#cebcff;font-weight:700}
+.process .choices input:focus-visible+span{outline:2px solid white;outline-offset:3px}
+.process .choices label:hover span{border-color:var(--accent)}
+.process .assessment,.process .brief{padding:clamp(1rem,2vw,1.5rem);border:1px solid #bba6ff44;border-radius:1rem;background:linear-gradient(150deg,#211e39,#101522)}
+.process h3{margin:.5rem 0}
+.process .findings ul{list-style:none;padding:0}
+.process .findings li{margin-top:.85rem;padding-top:.7rem;border-top:1px solid var(--rule);color:#dde0ee;font-size:.98rem;line-height:1.45}
+.process .findings strong{display:block;color:#88eddf;font-size:.85rem}
+.process .gap strong{color:#ffb196}
+.process .demo-controls{gap:.55rem}
+.process .button{white-space:normal;padding-inline:1rem}
+.process .brief .demo-body{color:var(--ink);margin:.85rem 0}
+@media(min-width:841px){
+ dialog.process #demo-content{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;align-items:start}
+ dialog.process #demo-content>p,dialog.process h2,.process .brief{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .project.process{display:flex;align-items:stretch}
+ .process .project-art{aspect-ratio:2}
+ .process .project-art img{top:50%;transform:translateY(-50%)}
+ .process .project-text{padding:1.55rem 1.25rem}
+ .process .project-text h3{font-size:clamp(1.55rem,7.3vw,2.2rem)}
+ .process .demo{padding:.5rem .9rem}
+}
+@media(max-width:480px){
+ .process .choices label{min-width:0}
+ .process .choices span{font-size:.875rem}
+ .process .demo-controls .button{flex:1 1 auto}
+}

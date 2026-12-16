@@ -83,6 +83,101 @@
       reason: 'Verification ends at 6:55 pm. An eight-minute restore ends at 7:03 pm, after doors open. Ask for an earlier start with time to spare.'
     }
   ];
+  // A fictional design submission. Each control selects the source record,
+  // never a verdict. Findings and the brief reflect the current pack only.
+  const checks = [
+    {
+      label: 'Design capacity', requirement: 'R1 · Store 200 returns offline.',
+      options: ['100 returns', '200 returns'],
+      sources: ['D1 · Queue holds 100 returns.', 'D2 · Queue holds 200 returns.'],
+      findings: ['D1 falls 100 short of R1. How will staff handle the next return?', 'D2 matches R1 on paper. Test the full queue.']
+    },
+    {
+      label: 'Reconnect test', requirement: 'R2 · Record every return exactly once.',
+      options: ['Online only', 'Offline & replay'],
+      sources: ['T1 · All 200 returns passed online.', 'T2 · 200 offline returns replayed twice produced 200 distinct records.'],
+      findings: ['T1 never lost its connection. Could a retry record a return twice?', 'T2 supports R2: replaying the batch did not create duplicates.']
+    },
+    {
+      label: 'Support handover', requirement: 'R3 · Name an owner for failed syncs.',
+      options: ['Owner proposed', 'Owner confirmed'],
+      sources: ['H1 · Draft: ask the desk team to cover.', 'H2 · Service desk lead accepted responsibility for the pilot.'],
+      findings: ['H1 is a proposal. Who has agreed to investigate failed syncs?', 'H2 confirms the service desk lead for this pilot only.']
+    }
+  ];
+  function processDemo(){
+    content.innerHTML = `
+      <p class="category">Fictional submission</p>
+      <h2 id="demo-title">Engineering Process AI Assistant</h2>
+      <p>Can a library accept returns during an outage? Swap records to see how the review changes. This simulation uses fixed rules, not a live model.</p>
+      <div class="pack">${checks.map((c,i)=>`
+        <fieldset>
+          <legend>${c.label}</legend>
+          <p>${c.requirement}</p>
+          <div class="choices">${c.options.map((option,n)=>`
+            <label><input type="radio" name="record-${i}" value="${n}" ${n===0?'checked':''}><span>${option}</span></label>`).join('')}</div>
+          <p class="record"></p>
+        </fieldset>`).join('')}</div>
+      <div class="assessment">
+        <p class="category">Assistant’s draft</p>
+        <div aria-live="polite" aria-atomic="true" class="findings"></div>
+        <div class="demo-controls">
+          <button class="button primary" data-brief>View reviewer brief</button>
+          <button class="button" data-reset>Reset</button>
+        </div>
+      </div>`;
+    const groups = [...content.querySelectorAll('.pack fieldset')];
+    function update(){
+      const state=groups.map(group=>Number(group.querySelector(':checked').value));
+      const gaps=state.filter(v=>!v).length;
+      const mismatch=!state[0] && state[1];
+      groups.forEach((group,i)=>{
+        group.querySelector('.record').textContent=checks[i].sources[state[i]];
+      });
+      const reason = mismatch ? 'T2 tested 200 returns, but D1 holds only 100. Which design did the team test?' : '';
+      const title=gaps ? gaps+' open '+(gaps===1?'question':'questions') : 'Ready for human review';
+      const notes=checks.map((c,i)=>i===0 && mismatch ? reason : c.findings[state[i]]);
+      content.querySelector('.findings').innerHTML=`
+        <h3>${title}</h3>
+        <ul>${notes.map((note,i)=>`<li class="${state[i]?'met':'gap'}"><strong>${state[i]?'Supported':'Check'}</strong> ${note}</li>`).join('')}</ul>`;
+      content.querySelector('[data-brief]').onclick=()=>{
+        const next=gaps?'Return to the engineer':'Refer to the review panel';
+        const body=gaps?notes.filter((_,i)=>!state[i]):[
+          'The proposed capacity matches R1 (D2). The replay test supports R2 (T2). The pilot has an owner for failed syncs under R3 (H2).',
+          'Ask the panel what staff should do at return 201. No change has been approved.'
+        ];
+        const view=content.querySelector('.assessment');
+        content.querySelector('.pack').hidden=true;
+        view.hidden=true;
+        const brief=document.createElement('section');
+        brief.className='brief';
+        brief.innerHTML=`<p class="category">Reviewer brief · unsent</p><h3 tabindex="-1">${next}</h3>
+          <p>Offline library returns · Pilot only</p>
+          ${body.map(line=>`<p class="demo-body">${line}</p>`).join('')}
+          <p>The reviewer decides what happens next. Nothing is sent or approved here.</p>
+          <div class="demo-controls"><button class="button primary" data-edit>Back to evidence</button><button class="button" data-go="close">Done</button></div>`;
+        content.append(brief);
+        brief.querySelector('h3').focus({preventScroll:true});
+        dialog.scrollTop=0;
+        brief.querySelector('[data-edit]').onclick=()=>{
+          brief.remove();
+          content.querySelector('.pack').hidden=false;
+          view.hidden=false;
+          groups[0].querySelector(':checked').focus({preventScroll:true});
+          dialog.scrollTop=0;
+        };
+      };
+    }
+    groups.forEach(group=>group.addEventListener('change',update));
+    content.querySelector('[data-reset]').onclick=()=>{
+      groups.forEach(g=>g.querySelector('input').checked=true);
+      update();
+      groups[0].querySelector('input').focus({preventScroll:true});
+      dialog.scrollTop=0;
+    };
+    update();
+    dialog.scrollTop=0;
+  }
   let round, score;
   function review(answer) {
     const item = cases[round];
@@ -173,7 +268,10 @@
       flow=workflows[btn.dataset.demo];
       const lab=btn.dataset.demo==='review';
       dialog.classList.toggle('ember',lab);
-      if(lab) startLab();
+      const process=btn.dataset.demo==='process';
+      dialog.classList.toggle('process',process);
+      if(process) processDemo();
+      else if(lab) startLab();
       else step('first',true);
       dialog.showModal();
     });

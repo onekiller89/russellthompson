@@ -24,8 +24,8 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Russell Thompson","jobTitle":"AI Enablement Lead","url":"https://russellthompson.pages.dev/","image":"https://russellthompson.pages.dev/assets/russell.webp","description":"AI Enablement Lead in Health, Disability and Aging Services. Previously Chief Engineer for Defence’s Centralised Processing program.","sameAs":["https://www.linkedin.com/in/russell-thompson89","https://github.com/onekiller89","https://x.com/platformpilot89","https://platformpilot.blogspot.com/"]}
   </script>
-  <link rel="stylesheet" href="portfolio.css?v=review1">
-  <script src="portfolio.js?v=review1" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=engineering1">
+  <script src="portfolio.js?v=engineering1" defer></script>
   <script src="art.js" defer></script>
 </head>
 <body>
@@ -137,9 +137,18 @@
     <div class="wrap">
       <div class="section-head">
         <div><p class="kicker">Projects</p><h2>Selected work<span>.</span></h2></div>
-        <p>I use MegaMind to decide what’s worth exploring. In the Change Review Lab, you decide what’s safe to release.</p>
+        <p>Try three examples in your browser. Follow an idea, question a design or decide whether a release should go ahead.</p>
       </div>
       <div class="showcase">
+        <article class="project process" id="engineering-assistant">
+          <div class="project-art"><img width="640" height="400" loading="lazy" src="assets/evidence.svg" alt="Three pieces of evidence connected to a design review sheet"></div>
+          <div class="project-text">
+            <p class="category">Interactive simulation</p>
+            <h3>Engineering Process<br>AI Assistant</h3>
+            <p>A library wants to offer offline returns. The engineer says the design is ready. Change the evidence in the submission and see which questions the assistant still needs a human to answer.</p>
+            <div class="project-links"><button class="demo" data-demo="process" aria-haspopup="dialog" hidden><span class="play-icon"></span>Check the submission</button></div>
+          </div>
+        </article>
         <article class="project">
           <div class="project-art"><img width="1254" height="1254" loading="lazy" src="assets/projects.webp" alt="A brain formed from strands of blue light"></div>
           <div class="project-text">
@@ -165,15 +174,23 @@
         <div class="stories">
           <details>
             <summary>Self-service server builds</summary>
-            <p>I led the team that connected ServiceNow requests to automated Windows &amp; Linux builds. We also gave teams a way to expand storage, take snapshots &amp; retire servers through the same catalogue.</p>
+            <p>I led the team that connected ServiceNow requests to automated Windows &amp; Linux builds. We kept the approvals in the request, then automated the build so engineers didn’t have to repeat the same steps for each server.</p>
           </details>
           <details>
-            <summary>AI-assisted incident triage</summary>
-            <p>As part of an AI proof of concept, I explored how to help engineers triage incidents. My starting point was a question: can an engineer check the evidence behind a suggested cause before acting on it?</p>
+            <summary>Retiring a server cleanly</summary>
+            <p>Switching off a virtual machine is the easy part. Monitoring still expects it to respond, and its name &amp; address can stay on the books. My team brought those clean-up tasks into the retirement workflow alongside the server itself.</p>
           </details>
           <details>
             <summary>Copilot for engineering reviews</summary>
             <p>I helped trial a Copilot workflow for drafting change requests &amp; reviewing engineering submissions. A draft can read well and still miss a rollback plan. The reviewer needs to be able to spot that gap before signing off.</p>
+          </details>
+          <details>
+            <summary>Testing a standard Linux build</summary>
+            <p>Our team automated checks on the standard Linux image. Testing the common build gave engineers a place to catch a configuration problem before it turned up on every machine built from that image.</p>
+          </details>
+          <details>
+            <summary>Storage changes on existing servers</summary>
+            <p>Once a server was running, teams still needed a way to add space or take a snapshot. We put both requests in the service catalogue so the person asking could specify the change without having to know how to carry it out.</p>
           </details>
           <details>
             <summary>Firewall rule lookup &amp; IP analysis</summary>

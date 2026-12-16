@@ -1,0 +1,49 @@
+<svg viewBox="0 0 640 400" width="640" height="400" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#5945b6" stop-opacity=".55"/><stop offset="1" stop-color="#25154b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2=".92" y2="1">
+      <stop stop-color="#cbbdff"/><stop offset=".4" stop-color="#9473ff"/><stop offset=".8" stop-color="#54e4ff"/><stop offset="1" stop-color="#7162de"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".2" y1="0" x2="1" y2=".85">
+      <stop stop-color="#46386f"/><stop offset=".37" stop-color="#1b1f42"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle r="1.1" cx="12" cy="12" fill="#bcadff" opacity=".32"/></pattern>
+    <g id="sheet"><rect width="196" height="243" rx="15" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/></g>
+    <g id="check"><circle r="22" fill="#4febff" opacity=".6" filter="url(#glow)"/><circle r="19" fill="#102f40" stroke="#85f2ff" stroke-width="2"/><path d="m-8 0 6 6 11-12" stroke="#85f2ff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="routes"><path d="M343 162h45q18 0 18-18v-30q0-18 18-18h78M333 218h208M323 277h88q18 0 18 18v2q0 18 18 18h47" stroke-linecap="round" stroke-width="2"/></g>
+  </defs>
+  <ellipse cx="329" cy="201" rx="320" ry="202" fill="url(#aura)"/>
+  <rect x="0" y="0" width="640" height="400" fill="url(#grid)"/>
+  <g transform="translate(319 208) rotate(-22)">
+    <ellipse rx="289" ry="129" stroke="#ada6ff" opacity=".27"/>
+    <ellipse rx="273" ry="116" stroke="#8c82f9" stroke-width="2" stroke-dasharray="1 8" opacity=".65"/>
+    <circle cx="-289" r="3" fill="#b196ff"/><circle cx="289" r="3" fill="#75e4ff"/>
+  </g>
+  <g transform="translate(192 90) skewY(-9) skewX(-10)">
+    <use href="#sheet" x="-56" y="-31" opacity=".45"/>
+    <use href="#sheet" x="-28" y="-16" opacity=".83"/>
+    <rect width="196" height="243" rx="15" stroke="#937bff" stroke-width="7" opacity=".35" filter="url(#glow)"/>
+    <use href="#sheet"/>
+    <g stroke-linecap="round">
+      <path d="M25 28h68M25 45h114" stroke="#e9e3ff" stroke-width="7"/>
+      <path d="M24 67h148M24 148h148" stroke="#d0c5ff" opacity=".3"/>
+      <path d="M26 95h33v30H26zM133 95h33v30h-33zM59 110h74" stroke="#b59aff" stroke-width="2"/>
+      <circle cx="96" cy="110" r="7" stroke="#b59aff" fill="#1c1f44"/>
+      <path d="M28 172h7m-7 19h7m-7 19h7" stroke="#7aebff" stroke-width="6"/>
+      <path d="M50 172h108M50 191h68M50 210h85" stroke="#b5c4f8" stroke-width="5" opacity=".75"/>
+    </g>
+  </g>
+  <use href="#routes" filter="url(#glow)" stroke="#6edfff"/>
+  <use href="#routes" stroke="#9ccdfd"/>
+  <circle cx="343" cy="162" r="5" fill="#8befff"/><circle cx="333" cy="218" r="5" fill="#ffb395"/><circle cx="323" cy="277" r="5" fill="#8befff"/>
+  <use href="#check" x="502" y="96"/><use href="#check" x="494" y="315"/>
+  <g transform="translate(541 218)">
+    <circle r="29" fill="#ee7f61" filter="url(#glow)" opacity=".48"/>
+    <circle r="24" fill="#39202a" stroke="#ffb08b" stroke-width="2"/>
+    <path d="M-7-6c0-10 16-9 15 0C8 0 0 0 0 5" stroke="#ffbf9c" stroke-width="3.8" stroke-linecap="round"/>
+    <circle cy="12" r="2.3" fill="#ffbf9c"/>
+  </g>
+</svg>
